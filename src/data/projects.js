@@ -16,10 +16,10 @@ const projects = [
     title: "The shape of softness",
     description:
       "A study of silk, light and movement for an independent fashion house.",
-    tone: "sage",
+    tone: "beige",
     button: "yellow",
     buttonLabel: "View project",
-    image: "",
+    image: "/images/silk-study.jpg",
   },
   {
     id: "identity",
@@ -28,10 +28,10 @@ const projects = [
     title: "A considered identity",
     description:
       "A flexible visual language inspired by the rhythm of natural materials.",
-    tone: "cream",
+    tone: "gold",
     button: "green",
     buttonLabel: "View project",
-    image: "",
+    image: "/images/silk-study.jpg",
   },
   {
     id: "expressive",
@@ -40,10 +40,10 @@ const projects = [
     title: "Quietly expressive",
     description:
       "A digital journal that gives thoughtful stories the space to breathe.",
-    tone: "lilac",
+    tone: "forest",
     button: "yellow",
     buttonLabel: "View project",
-    image: "",
+    image: "/images/silk-study.jpg",
   },
   {
     id: "printed-journeys",

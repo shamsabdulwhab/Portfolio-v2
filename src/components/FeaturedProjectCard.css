@@ -1,42 +1,90 @@
 .featured-card {
   display: flex;
   flex-direction: column;
-  padding: 0.75rem 0.75rem 1.15rem;
-  border-radius: 1.5rem;
-  box-shadow: 0 10px 24px rgba(55, 62, 40, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  padding: 0.72rem 0.72rem 0.95rem;
+  border-radius: 1.2rem;
+  box-shadow: none;
+  transition: transform 0.25s ease;
 }
 
 .featured-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 32px rgba(55, 62, 40, 0.13);
+  transform: translateY(-4px);
 }
 
 .featured-card .project-photo,
 .featured-card .image-placeholder {
-  aspect-ratio: 4 / 4.3;
-  border-radius: 1.05rem;
+  aspect-ratio: 4 / 5;
+  border-radius: 0.85rem;
+  object-position: center 46%;
+}
+
+.featured-card .kicker {
+  margin: 0.95rem 0 0;
+  padding: 0 0.35rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
 }
 
 .featured-card h2 {
-  margin: 0.35rem 0 0.45rem;
-  padding: 0 0.45rem;
+  margin: 0.42rem 0 0.72rem;
+  padding: 0 0.35rem;
   font-family: var(--serif);
-  font-size: clamp(1.7rem, 2.15vw, 2.35rem);
+  font-size: clamp(1.9rem, 2.55vw, 2.6rem);
   font-weight: 500;
-  line-height: 1.05;
-  color: var(--ink);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #fffaf3;
 }
 
 .featured-card .card-copy {
-  margin: 0 0 1.1rem;
-  padding: 0 0.45rem;
-  max-width: 32ch;
-  color: #3e5646;
-  font-size: 0.98rem;
+  margin: 0;
+  padding: 0 0.35rem;
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: rgba(255, 250, 243, 0.88);
 }
 
 .featured-card .project-button {
-  margin: auto 0.45rem 0;
+  margin: 1.65rem 0.35rem 0.25rem;
   align-self: flex-start;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+.featured-card.tone-beige {
+  background: #dac9b7;
+}
+
+.featured-card.tone-beige .kicker {
+  color: rgba(255, 248, 240, 0.72);
+}
+
+.featured-card.tone-beige .card-copy {
+  color: #f4e8de;
+}
+
+.featured-card.tone-gold {
+  background: #f8bc02;
+}
+
+.featured-card.tone-gold .kicker {
+  color: rgba(255, 252, 236, 0.78);
+}
+
+.featured-card.tone-gold .card-copy {
+  color: rgba(255, 252, 240, 0.92);
+}
+
+.featured-card.tone-forest {
+  background: #104c18;
+}
+
+.featured-card.tone-forest .kicker {
+  color: rgba(226, 242, 230, 0.68);
+}
+
+.featured-card.tone-forest .card-copy {
+  color: #d7ebdd;
 }
