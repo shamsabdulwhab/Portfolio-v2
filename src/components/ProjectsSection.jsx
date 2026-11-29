@@ -4,7 +4,7 @@ import "./ProjectsSection.css";
 
 export default function ProjectsSection() {
   return (
-    <section className="featured-section" aria-label="Selected work">
+    <section id="projects" className="featured-section" aria-label="Selected work">
       <header className="collection-heading">
         <h2 className="collection-title">
           A curated collection

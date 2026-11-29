@@ -30,6 +30,7 @@ function prefersReducedMotion() {
 
 export default function CaseStudy({ study }) {
   const sectionRef = useRef(null);
+  const boardRef = useRef(null);
   const stackRef = useRef(null);
   const scrollTriggerRef = useRef(null);
   const [reduced, setReduced] = useState(prefersReducedMotion);
@@ -66,8 +67,9 @@ export default function CaseStudy({ study }) {
     if (reduced) return undefined;
 
     const section = sectionRef.current;
+    const board = boardRef.current;
     const stack = stackRef.current;
-    if (!section || !stack) return undefined;
+    if (!section || !board || !stack) return undefined;
 
     const root = document.documentElement;
     const previousScrollBehavior = root.style.scrollBehavior;
@@ -90,7 +92,8 @@ export default function CaseStudy({ study }) {
       return { tops, travel: Math.max(y - gap - last.offsetHeight, 1) };
     };
 
-    const context = gsap.context(() => {
+    const motion = gsap.matchMedia();
+    const bind = (pinTarget) => {
       const tween = gsap.fromTo(
         cardElements,
         { y: (index) => placement().tops[index] },
@@ -99,7 +102,7 @@ export default function CaseStudy({ study }) {
           ease: "none",
           immediateRender: true,
           scrollTrigger: {
-            trigger: section,
+            trigger: pinTarget,
             start: "top top",
             end: () => `+=${placement().travel}`,
             pin: true,
@@ -124,7 +127,10 @@ export default function CaseStudy({ study }) {
         }
       );
       scrollTriggerRef.current = tween.scrollTrigger;
-    }, section);
+    };
+
+    motion.add("(min-width: 801px)", () => bind(section));
+    motion.add("(max-width: 800px)", () => bind(board));
 
     document.fonts?.ready.then(() => {
       if (alive) ScrollTrigger.refresh();
@@ -133,7 +139,7 @@ export default function CaseStudy({ study }) {
     return () => {
       alive = false;
       scrollTriggerRef.current = null;
-      context.revert();
+      motion.revert();
       root.style.scrollBehavior = previousScrollBehavior;
     };
   }, [reduced, study]);
@@ -148,13 +154,22 @@ export default function CaseStudy({ study }) {
 
     const index = cardsRef.current.findIndex((card) => card.phaseId === phaseId);
     if (index < 0) return;
-    const steps = Math.max(cardsRef.current.length - 1, 1);
-    const top = trigger.start + ((trigger.end - trigger.start) * index) / steps;
+    const cards = [...stackRef.current.querySelectorAll(".phase-card")];
+    const gap = Number.parseFloat(getComputedStyle(stackRef.current).rowGap) || 0;
+    let cursor = 0;
+    const tops = cards.map((card) => {
+      const top = cursor;
+      cursor += card.offsetHeight + gap;
+      return top;
+    });
+    const travel = tops[tops.length - 1] || 1;
+    const top = trigger.start + ((trigger.end - trigger.start) * tops[index]) / travel;
     window.scrollTo({ top, behavior: "auto" });
   }
 
   return (
-    <div className={reduced ? "case-layout" : "case-layout is-scrub"} ref={sectionRef}>
+    <>
+      <div className={reduced ? "case-layout" : "case-layout is-scrub"} ref={sectionRef}>
       <aside className="case-rail">
         <h2>Contents</h2>
         <p>Double Diamond</p>
@@ -175,7 +190,7 @@ export default function CaseStudy({ study }) {
         </div>
       </aside>
 
-      <div className="case-board">
+      <div className="case-board" ref={boardRef}>
         <header className="phase-heading">
           <h2>
             {phase.name} — {phase.heading}
@@ -188,7 +203,7 @@ export default function CaseStudy({ study }) {
               key={`${card.phaseId}-${card.title}`}
               aria-hidden={!reduced && index !== activeCard}
             >
-              <img src={cover} alt="" />
+              <img src={card.image || cover} alt={card.imageAlt || ""} />
               <p className="phase-kicker">
                 {card.number} / {card.phaseName}
               </p>
@@ -202,5 +217,34 @@ export default function CaseStudy({ study }) {
         </div>
       </div>
     </div>
+      {study.closing ? <CaseClosing closing={study.closing} /> : null}
+    </>
+  );
+}
+
+function CaseClosing({ closing }) {
+  return (
+    <section className="case-closing" aria-label="Project outcomes">
+      <div className="case-closing-inner">
+        <h2>Expected outcomes</h2>
+        <ul className="outcome-list">
+          {closing.outcomes.map((item) => (
+            <li key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+        <h2>Technologies</h2>
+        <ul className="tech-list">
+          {closing.technologies.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <a className="case-live" href={closing.link.href} target="_blank" rel="noreferrer">
+          {closing.link.label}
+        </a>
+      </div>
+    </section>
   );
 }

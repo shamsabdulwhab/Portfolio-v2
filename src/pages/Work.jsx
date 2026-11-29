@@ -3,11 +3,7 @@ import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import CaseStudy from "../components/CaseStudy.jsx";
 import { getProject } from "../data/projects.js";
-import { okeejCaseStudy } from "../data/caseStudy.js";
-
-const caseStudies = {
-  okeej: okeejCaseStudy,
-};
+import { caseStudies } from "../data/caseStudies.js";
 
 export default function Work() {
   const { id } = useParams();
@@ -19,7 +15,7 @@ export default function Work() {
       <Navbar />
       <main className={study ? "case-page" : "page"}>
         {study ? (
-          <CaseStudy study={study} />
+          <CaseStudy key={study.id} study={study} />
         ) : project ? (
           <>
             <p className="kicker">{project.kicker || project.category}</p>

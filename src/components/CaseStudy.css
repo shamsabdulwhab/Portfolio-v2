@@ -19,7 +19,7 @@
   margin: 0;
   color: #f7f4ee;
   font-family: var(--serif);
-  font-size: 4.1rem;
+  font-size: 3.1rem;
   font-weight: 400;
   line-height: 0.95;
   white-space: nowrap;
@@ -58,9 +58,6 @@
   color: #e3c36a;
 }
 
-.case-board {
-  padding: 1.5rem 4vw 3rem;
-}
 
 .phase-heading {
   width: min(720px, 100%);
@@ -69,7 +66,6 @@
 
 .phase-heading h2 {
   margin: 0;
-  min-height: 2.35em;
   color: #1d4a32;
   font-family: var(--serif);
   font-size: clamp(2rem, 3vw, 2.75rem);
@@ -191,13 +187,105 @@
   width: 100%;
 }
 
+.case-closing {
+  background: #d5d8cc;
+  padding: 1.2rem 4vw 4.5rem;
+}
+
+.case-closing-inner {
+  width: min(720px, 100%);
+  margin: 0 auto;
+}
+
+.case-closing h2 {
+  margin: 2.2rem 0 1rem;
+  color: #1d4a32;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.outcome-list,
+.tech-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outcome-list {
+  grid-template-columns: 1fr 1fr;
+}
+
+.outcome-list li {
+  padding: 1.05rem 1.1rem 1.15rem;
+  border-radius: 1.35rem;
+  background: #f6f1f5;
+}
+
+.outcome-list h3 {
+  margin: 0 0 0.4rem;
+  color: #1d4a32;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.outcome-list p {
+  margin: 0;
+  color: #1d4a32;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.tech-list {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.tech-list li {
+  padding: 0.7rem 0.9rem;
+  border-radius: 999px;
+  background: #f6f1f5;
+  color: #1d4a32;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.case-live {
+  display: inline-block;
+  margin-top: 1.6rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: #f8bc02;
+  color: #1b2a14;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.case-live:hover {
+  filter: brightness(0.96);
+}
+
 @media (max-width: 800px) {
   .case-layout {
     grid-template-columns: 1fr;
   }
 
   .case-layout.is-scrub {
-    grid-template-rows: auto minmax(0, 1fr);
+    height: auto;
+    overflow: visible;
+    grid-template-rows: auto auto;
+  }
+
+  .case-layout.is-scrub .case-rail {
+    height: auto;
+  }
+
+  .case-layout.is-scrub .case-board {
+    height: 100dvh;
   }
 
   .case-rail {
@@ -206,5 +294,10 @@
 
   .case-board {
     padding: 1.1rem 1rem 2.4rem;
+  }
+
+  .outcome-list,
+  .tech-list {
+    grid-template-columns: 1fr;
   }
 }

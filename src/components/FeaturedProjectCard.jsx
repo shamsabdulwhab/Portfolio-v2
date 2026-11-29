@@ -4,7 +4,7 @@ import "./FeaturedProjectCard.css";
 
 export default function FeaturedProjectCard({ project }) {
   return (
-    <Link className={`featured-card tone-${project.tone}`} to="/work/okeej">
+    <Link className={`featured-card tone-${project.tone}`} to={project.href || "/work/okeej"}>
       <ProjectImage project={project} />
       <h2>{project.title}</h2>
       <p className="card-copy">{project.description}</p>

@@ -23,10 +23,6 @@
   align-items: start;
 }
 
-.featured-grid .featured-card:nth-child(2) {
-  margin-top: 4.8vw;
-}
-
 .kicker {
   margin: 0.85rem 0 0;
   padding: 0 0.45rem;
@@ -98,9 +94,5 @@
 
   .featured-section {
     padding: 1rem 1rem 1rem;
-  }
-
-  .featured-grid .featured-card:nth-child(2) {
-    margin-top: 0;
   }
 }

@@ -8,6 +8,7 @@
 // image is empty until you add a picture. Put the file in src/assets
 // and import it, the same way silkStudy is imported below.
 import silkStudy from "../assets/silk-study.jpg";
+import reflectionHome from "../assets/reflection/home.png";
 
 const projects = [
   {
@@ -47,36 +48,36 @@ const projects = [
     image: silkStudy,
   },
   {
+    id: "group-reflection",
+    group: "featured",
+    kicker: "School project",
+    title: "Group Reflection Platform",
+    description:
+      "An interactive reflection platform that helps students and teams reflect on collaboration, feedback, and personal development.",
+    tone: "beige",
+    button: "yellow",
+    buttonLabel: "React · TypeScript · Vite · Figma",
+    href: "/work/group-reflection",
+    image: reflectionHome,
+  },
+  {
+    id: "honest-forms",
+    group: "featured",
+    kicker: "05 / Selected work",
+    title: "Honest forms",
+    description: "Quiet geometry in nature.",
+    tone: "gold",
+    button: "green",
+    buttonLabel: "View project",
+    image: silkStudy,
+  },
+  {
     id: "printed-journeys",
     group: "editorial",
     kicker: "05 / Printed journeys",
     title: "05 / Printed journeys",
     description: "An invitation to look closer.",
     tone: "blush",
-    image: "",
-  },
-  {
-    id: "first-light",
-    group: "small",
-    category: "Identity",
-    year: "2026",
-    title: "First light",
-    description: "A quiet study for thoughtful craft.",
-    tone: "cream",
-    button: "green",
-    buttonLabel: "View",
-    image: "",
-  },
-  {
-    id: "honest-forms",
-    group: "small",
-    category: "Identity",
-    year: "2026",
-    title: "Honest forms",
-    description: "Quiet geometry in nature.",
-    tone: "sand",
-    button: "yellow",
-    buttonLabel: "View",
     image: "",
   },
   {
