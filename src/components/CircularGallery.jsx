@@ -27,7 +27,7 @@ export default function CircularGallery({
       const count = cards.length;
       if (!count) return;
 
-      const radius = Math.max(220, root.clientWidth / (1.15 + bend * 0.42));
+      const radius = Math.max(260, root.clientWidth / (1.35 + bend * 0.42));
       const step = 360 / count;
       stage.style.transform = `translateZ(${-radius}px)`;
 
@@ -47,8 +47,11 @@ export default function CircularGallery({
     };
 
     const onWheel = (event) => {
+      const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      if (!horizontal) return;
+
       event.preventDefault();
-      targetRef.current += event.deltaY * 0.18;
+      targetRef.current += event.deltaX * 0.18;
     };
 
     const onPointerDown = (event) => {

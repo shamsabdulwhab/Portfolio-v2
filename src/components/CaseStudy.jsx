@@ -1,0 +1,206 @@
+import { useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import cover from "../assets/silk-study.jpg";
+import "./CaseStudy.css";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const diamondPhases = [
+  "8,39 58,10 58,68",
+  "58,10 108,39 58,68",
+  "112,39 162,10 162,68",
+  "162,10 212,39 162,68",
+];
+
+function DoubleDiamond({ activeIndex }) {
+  return (
+    <svg className="double-diamond" viewBox="0 0 220 78" aria-hidden="true">
+      <polygon points={diamondPhases[activeIndex]} fill="#e6c35c" />
+      <polygon points="8,39 58,10 108,39 58,68" fill="none" stroke="#f7f4ee" strokeWidth="1.6" />
+      <polygon points="112,39 162,10 212,39 162,68" fill="none" stroke="#f7f4ee" strokeWidth="1.6" />
+      <line x1="8" y1="39" x2="212" y2="39" stroke="#f7f4ee" strokeWidth="1.4" strokeDasharray="1.5 4" />
+    </svg>
+  );
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+export default function CaseStudy({ study }) {
+  const sectionRef = useRef(null);
+  const stackRef = useRef(null);
+  const scrollTriggerRef = useRef(null);
+  const [reduced, setReduced] = useState(prefersReducedMotion);
+  const [activeId, setActiveId] = useState(study.phases[0].id);
+  const [activeCard, setActiveCard] = useState(0);
+
+  const cards = study.phases.flatMap((phase) =>
+    phase.cards.map((card) => ({
+      ...card,
+      phaseId: phase.id,
+      phaseName: phase.name,
+    }))
+  );
+  const cardsRef = useRef(cards);
+  cardsRef.current = cards;
+
+  const activeIndex = Math.max(
+    0,
+    study.phases.findIndex((item) => item.id === activeId)
+  );
+  const phase = study.phases[activeIndex];
+  const visibleCards = reduced
+    ? cards.filter((card) => card.phaseId === phase.id)
+    : cards;
+
+  useLayoutEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setReduced(media.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (reduced) return undefined;
+
+    const section = sectionRef.current;
+    const stack = stackRef.current;
+    if (!section || !stack) return undefined;
+
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+
+    const cardElements = gsap.utils.toArray(".phase-card", stack);
+    const meta = cardsRef.current;
+    let current = 0;
+    let alive = true;
+
+    const placement = () => {
+      const gap = Number.parseFloat(getComputedStyle(stack).rowGap) || 0;
+      const tops = [];
+      let y = 0;
+      cardElements.forEach((card) => {
+        tops.push(y);
+        y += card.offsetHeight + gap;
+      });
+      const last = cardElements[cardElements.length - 1];
+      return { tops, travel: Math.max(y - gap - last.offsetHeight, 1) };
+    };
+
+    const context = gsap.context(() => {
+      const tween = gsap.fromTo(
+        cardElements,
+        { y: (index) => placement().tops[index] },
+        {
+          y: (index) => placement().tops[index] - placement().travel,
+          ease: "none",
+          immediateRender: true,
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => `+=${placement().travel}`,
+            pin: true,
+            scrub: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const places = placement();
+              const progressY = self.progress * places.travel;
+              const mark = stack.clientHeight * 0.28;
+              const next = places.tops.reduce(
+                (best, top, index) => (progressY >= top - mark ? index : best),
+                0
+              );
+              if (next === current) return;
+              current = next;
+              const nextPhase = meta[next]?.phaseId;
+              setActiveCard(next);
+              if (nextPhase) setActiveId(nextPhase);
+            },
+          },
+        }
+      );
+      scrollTriggerRef.current = tween.scrollTrigger;
+    }, section);
+
+    document.fonts?.ready.then(() => {
+      if (alive) ScrollTrigger.refresh();
+    });
+
+    return () => {
+      alive = false;
+      scrollTriggerRef.current = null;
+      context.revert();
+      root.style.scrollBehavior = previousScrollBehavior;
+    };
+  }, [reduced, study]);
+
+  function selectPhase(phaseId) {
+    const trigger = scrollTriggerRef.current;
+    if (!trigger) {
+      setActiveId(phaseId);
+      setActiveCard(0);
+      return;
+    }
+
+    const index = cardsRef.current.findIndex((card) => card.phaseId === phaseId);
+    if (index < 0) return;
+    const steps = Math.max(cardsRef.current.length - 1, 1);
+    const top = trigger.start + ((trigger.end - trigger.start) * index) / steps;
+    window.scrollTo({ top, behavior: "auto" });
+  }
+
+  return (
+    <div className={reduced ? "case-layout" : "case-layout is-scrub"} ref={sectionRef}>
+      <aside className="case-rail">
+        <h2>Contents</h2>
+        <p>Double Diamond</p>
+        <DoubleDiamond activeIndex={activeIndex} />
+        <div className="phase-list" role="tablist" aria-label="Double Diamond phases">
+          {study.phases.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={item.id === activeId}
+              className={item.id === activeId ? "is-active" : ""}
+              onClick={() => selectPhase(item.id)}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      </aside>
+
+      <div className="case-board">
+        <header className="phase-heading">
+          <h2>
+            {phase.name} — {phase.heading}
+          </h2>
+        </header>
+        <div className="phase-stack" role="tabpanel" ref={stackRef}>
+          {visibleCards.map((card, index) => (
+            <article
+              className="phase-card"
+              key={`${card.phaseId}-${card.title}`}
+              aria-hidden={!reduced && index !== activeCard}
+            >
+              <img src={cover} alt="" />
+              <p className="phase-kicker">
+                {card.number} / {card.phaseName}
+              </p>
+              <h3>
+                {card.number} — {card.title}
+              </h3>
+              <p>{card.text}</p>
+              <p className="phase-evidence">Evidence: {card.evidence}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

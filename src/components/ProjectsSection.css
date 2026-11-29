@@ -1,5 +1,19 @@
 .featured-section {
-  padding: 1.6rem 5.3vw 3.2rem;
+  padding: 1rem 3rem 1rem;
+}
+
+.collection-heading {
+  margin-bottom: 2.2rem;
+}
+
+.collection-title {
+  margin: 0;
+  max-width: 22ch;
+  color: #1d4a32;
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  font-weight: 500;
+  line-height: 1.05;
 }
 
 .featured-grid {
@@ -83,7 +97,7 @@
   }
 
   .featured-section {
-    padding: 1.4rem 1.25rem 2.4rem;
+    padding: 1rem 1rem 1rem;
   }
 
   .featured-grid .featured-card:nth-child(2) {

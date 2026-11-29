@@ -11,15 +11,15 @@ import silkStudy from "../assets/silk-study.jpg";
 
 const projects = [
   {
-    id: "softness",
+    id: "okeej",
     group: "featured",
-    kicker: "01 / Selected work",
-    title: "The shape of softness",
+    kicker: "Internship",
+    title: "React Component Reorganization",
     description:
-      "A study of silk, light and movement for an independent fashion house.",
+      "A more consistent, reusable React component system for the OKEEJ health platform.",
     tone: "beige",
     button: "yellow",
-    buttonLabel: "View project",
+    buttonLabel: "React · Storybook · Webpack · TypeScript · Sass · Bootstrap",
     image: silkStudy,
   },
   {

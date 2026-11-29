@@ -1,8 +1,30 @@
 .site-footer {
+  position: relative;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   padding: 2.2rem 3.2vw 2.6rem;
+  background-color: #a3a791;
+  isolation: isolate;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("../assets/buried.webp");
+  background-size: 160px;
+  filter: contrast(14) brightness(1.15);
+  mix-blend-mode: soft-light;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.site-footer .logo,
+.site-footer p {
+  position: relative;
+  z-index: 1;
 }
 
 .site-footer .logo {
