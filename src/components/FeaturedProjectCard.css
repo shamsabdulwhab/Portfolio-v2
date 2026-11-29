@@ -40,6 +40,19 @@
   color: rgba(255, 250, 243, 0.88);
 }
 
+.featured-card .tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.65rem 0.35rem 0.25rem;
+}
+
+.featured-card .tool-list .project-button {
+  margin: 0;
+  max-width: none;
+  white-space: nowrap;
+}
+
 .featured-card .project-button {
   margin: 1.65rem 0.35rem 0.25rem;
   align-self: flex-start;

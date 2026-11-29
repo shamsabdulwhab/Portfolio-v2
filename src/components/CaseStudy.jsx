@@ -169,11 +169,12 @@ export default function CaseStudy({ study }) {
 
   return (
     <>
+      {study.overview ? <CaseOverview title={study.title} overview={study.overview} /> : null}
       <div className={reduced ? "case-layout" : "case-layout is-scrub"} ref={sectionRef}>
       <aside className="case-rail">
         <h2>Contents</h2>
-        <p>Double Diamond</p>
-        <DoubleDiamond activeIndex={activeIndex} />
+        <p>{study.railLabel || "Double Diamond"}</p>
+        {study.showDiamond === false ? null : <DoubleDiamond activeIndex={activeIndex} />}
         <div className="phase-list" role="tablist" aria-label="Double Diamond phases">
           {study.phases.map((item) => (
             <button
@@ -203,7 +204,13 @@ export default function CaseStudy({ study }) {
               key={`${card.phaseId}-${card.title}`}
               aria-hidden={!reduced && index !== activeCard}
             >
-              <img src={card.image || cover} alt={card.imageAlt || ""} />
+              {card.image !== null ? (
+                <img
+                  className={card.fit === "contain" ? "is-contain" : undefined}
+                  src={card.image || cover}
+                  alt={card.imageAlt || ""}
+                />
+              ) : null}
               <p className="phase-kicker">
                 {card.number} / {card.phaseName}
               </p>
@@ -222,10 +229,79 @@ export default function CaseStudy({ study }) {
   );
 }
 
+function CaseOverview({ title, overview }) {
+  return (
+    <header className="case-overview">
+      <div className="case-overview-inner">
+        <p className="case-kicker">{overview.kicker}</p>
+        <h1>{title}</h1>
+        <p className="case-summary">{overview.summary}</p>
+        <dl className="case-facts">
+          {overview.facts.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {overview.sections ? (
+          <div className="case-brief">
+            {overview.sections.map((section) => (
+              <article key={section.title}>
+                <h2>{section.title}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="case-brief">
+            <article>
+              <h2>The challenge</h2>
+              {(Array.isArray(overview.challenge) ? overview.challenge : [overview.challenge]).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </article>
+            <article>
+              <h2>The goal</h2>
+              <p>{overview.goal}</p>
+            </article>
+          </div>
+        )}
+        {overview.question ? (
+          <p className="case-question">
+            <span>{overview.questionLabel || "Main research question"}</span>
+            {overview.question}
+          </p>
+        ) : null}
+        {overview.objectives ? (
+          <div className="case-objectives">
+            <h2>{overview.objectivesTitle || "Key objectives"}</h2>
+            <ul>
+              {overview.objectives.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
+    </header>
+  );
+}
+
 function CaseClosing({ closing }) {
   return (
     <section className="case-closing" aria-label="Project outcomes">
       <div className="case-closing-inner">
+        {closing.contribution ? (
+          <div className="case-contribution">
+            <h2>{closing.contribution.title}</h2>
+            {closing.contribution.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        ) : null}
         <h2>Expected outcomes</h2>
         <ul className="outcome-list">
           {closing.outcomes.map((item) => (
@@ -235,15 +311,42 @@ function CaseClosing({ closing }) {
             </li>
           ))}
         </ul>
-        <h2>Technologies</h2>
+        {closing.stack ? (
+          <>
+            <h2>{closing.stackHeading || "Technical overview"}</h2>
+            <dl className="case-facts stack-list">
+              {closing.stack.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        ) : null}
+        <h2>{closing.technologyHeading || "Technologies"}</h2>
         <ul className="tech-list">
           {closing.technologies.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <a className="case-live" href={closing.link.href} target="_blank" rel="noreferrer">
-          {closing.link.label}
-        </a>
+        {closing.link?.href ? (
+          <a className="case-live" href={closing.link.href} target="_blank" rel="noreferrer">
+            {closing.link.label}
+          </a>
+        ) : null}
+        {closing.prototype ? (
+          <div className="case-prototype">
+            {closing.prototype.kicker ? <p className="case-kicker">{closing.prototype.kicker}</p> : null}
+            <h2>{closing.prototype.title}</h2>
+            <p>{closing.prototype.text}</p>
+            {closing.prototype.href ? (
+              <a className="case-live" href={closing.prototype.href} target="_blank" rel="noreferrer">
+                {closing.prototype.label}
+              </a>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </section>
   );

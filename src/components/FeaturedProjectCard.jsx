@@ -8,7 +8,17 @@ export default function FeaturedProjectCard({ project }) {
       <ProjectImage project={project} />
       <h2>{project.title}</h2>
       <p className="card-copy">{project.description}</p>
-      <span className={`project-button is-${project.button}`}>{project.buttonLabel}</span>
+      {project.tools ? (
+        <span className="tool-list">
+          {project.tools.map((tool) => (
+            <span className="project-button is-yellow" key={tool}>
+              {tool}
+            </span>
+          ))}
+        </span>
+      ) : (
+        <span className={`project-button is-${project.button}`}>{project.buttonLabel}</span>
+      )}
     </Link>
   );
 }

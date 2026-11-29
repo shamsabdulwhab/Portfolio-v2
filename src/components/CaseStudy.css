@@ -1,3 +1,153 @@
+.case-overview {
+  background: #d5d8cc;
+  padding: 3.4rem 4vw 2.4rem;
+}
+
+.case-overview-inner {
+  width: min(920px, 100%);
+  margin: 0 auto;
+}
+
+.case-kicker {
+  margin: 0 0 0.7rem;
+  color: #8d8a62;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.case-overview h1 {
+  margin: 0;
+  color: #1d4a32;
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  font-weight: 500;
+  line-height: 0.98;
+}
+
+.case-summary {
+  max-width: 40rem;
+  margin: 0.9rem 0 0;
+  color: #1d4a32;
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+
+.case-facts div {
+  padding: 0.85rem 1rem 0.95rem;
+  border-radius: 1rem;
+  background: #f6f1f5;
+}
+
+.case-facts dt {
+  color: #7d8a72;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.case-facts dd {
+  margin: 0.3rem 0 0;
+  color: #1d4a32;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.stack-list {
+  margin-bottom: 0.4rem;
+}
+
+.case-brief {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.case-brief article,
+.case-question {
+  padding: 1.1rem 1.15rem 1.2rem;
+  border-radius: 1.35rem;
+  background: #f6f1f5;
+}
+
+.case-brief h2,
+.case-question span {
+  display: block;
+  margin: 0 0 0.45rem;
+  color: #1d4a32;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.case-brief p,
+.case-question {
+  margin: 0;
+  color: #1d4a32;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.case-question {
+  margin-top: 1rem;
+  background: #104c18;
+  color: #f7f4ee;
+}
+
+.case-question span {
+  color: #e6c35c;
+  font-size: 0.78rem;
+  font-family: var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.case-brief p + p {
+  margin-top: 0.75rem;
+}
+
+.case-objectives {
+  margin-top: 1.4rem;
+}
+
+.case-objectives h2,
+.case-contribution h2,
+.case-prototype h2 {
+  margin: 0 0 0.8rem;
+  color: #1d4a32;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.case-objectives ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-objectives li {
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  background: #f6f1f5;
+  color: #1d4a32;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
 .case-layout {
   display: grid;
   grid-template-columns: minmax(290px, 18%) 1fr;
@@ -108,6 +258,12 @@
   height: 190px;
   object-fit: cover;
   border-radius: 0.85rem;
+}
+
+.phase-card img.is-contain {
+  height: 240px;
+  object-fit: contain;
+  background: #111;
 }
 
 .phase-card .phase-kicker {
@@ -269,6 +425,40 @@
   filter: brightness(0.96);
 }
 
+.case-contribution p,
+.case-prototype p {
+  margin: 0;
+  max-width: 40rem;
+  color: #1d4a32;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.case-contribution p + p,
+.case-prototype p {
+  margin-top: 0.85rem;
+}
+
+.case-prototype {
+  margin-top: 2.4rem;
+  padding: 1.3rem 1.25rem 1.4rem;
+  border-radius: 1.35rem;
+  background: #104c18;
+}
+
+.case-prototype h2,
+.case-prototype p {
+  color: #f7f4ee;
+}
+
+.case-prototype .case-kicker {
+  color: #e6c35c;
+}
+
+.case-prototype .case-live {
+  margin-top: 1.1rem;
+}
+
 @media (max-width: 800px) {
   .case-layout {
     grid-template-columns: 1fr;
@@ -296,6 +486,12 @@
     padding: 1.1rem 1rem 2.4rem;
   }
 
+  .case-overview {
+    padding: 2.4rem 1.25rem 1.6rem;
+  }
+
+  .case-brief,
+  .case-objectives ul,
   .outcome-list,
   .tech-list {
     grid-template-columns: 1fr;

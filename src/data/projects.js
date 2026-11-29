@@ -8,7 +8,10 @@
 // image is empty until you add a picture. Put the file in src/assets
 // and import it, the same way silkStudy is imported below.
 import silkStudy from "../assets/silk-study.jpg";
+import okeej from "../assets/okeej.png";
 import reflectionHome from "../assets/reflection/home.png";
+import libraryCover from "../assets/Library.png";
+import aiWattCover from "../assets/Ai/signed in home-page25.png";  
 
 const projects = [
   {
@@ -20,11 +23,11 @@ const projects = [
       "A more consistent, reusable React component system for the OKEEJ health platform.",
     tone: "beige",
     button: "yellow",
-    buttonLabel: "React · Storybook · Webpack · TypeScript · Sass · Bootstrap",
-    image: silkStudy,
+    tools: ["React", "Storybook", "Webpack", "TypeScript", "Sass", "Bootstrap"],
+    image: okeej,
   },
   {
-    id: "identity",
+    id: "AI",
     group: "featured",
     kicker: "02 / Selected work",
     title: "A considered identity",
@@ -36,7 +39,20 @@ const projects = [
     image: silkStudy,
   },
   {
-    id: "expressive",
+    id: "searchless-library",
+    group: "featured",
+    kicker: "Industry project",
+    title: "Searchless Library",
+    description:
+      "An interactive digital experience that helps visitors discover books, workshops and events without actively searching.",
+    tone: "forest",
+    button: "yellow",
+    tools: ["React", "Figma", "JavaScript", "Interaction Design"],
+    href: "/work/searchless-library",
+    image: libraryCover,
+  },
+  {
+    id: "Artist Portfolio",
     group: "featured",
     kicker: "03 / Selected work",
     title: "Quietly expressive",
@@ -56,66 +72,22 @@ const projects = [
       "An interactive reflection platform that helps students and teams reflect on collaboration, feedback, and personal development.",
     tone: "beige",
     button: "yellow",
-    buttonLabel: "React · TypeScript · Vite · Figma",
+    tools: ["React", "TypeScript", "Vite", "Figma"],
     href: "/work/group-reflection",
     image: reflectionHome,
   },
   {
-    id: "honest-forms",
+    id: "restart-your-business",
     group: "featured",
-    kicker: "05 / Selected work",
-    title: "Honest forms",
-    description: "Quiet geometry in nature.",
-    tone: "gold",
-    button: "green",
-    buttonLabel: "View project",
-    image: silkStudy,
-  },
-  {
-    id: "printed-journeys",
-    group: "editorial",
-    kicker: "05 / Printed journeys",
-    title: "05 / Printed journeys",
-    description: "An invitation to look closer.",
-    tone: "blush",
-    image: "",
-  },
-  {
-    id: "rooted",
-    group: "small",
-    category: "Environment",
-    year: "2026",
-    title: "Rooted",
-    description: "An invitation to look closer.",
-    tone: "mist",
-    button: "green",
-    buttonLabel: "View",
-    image: "",
-  },
-  {
-    id: "elsewhere",
-    group: "small",
-    category: "Place",
-    year: "2026",
-    title: "Elsewhere",
-    description: "A place for independent ideas.",
-    tone: "rose",
+    kicker: "School project",
+    title: "(RE)START YOUR BUSINESS",
+    description:
+      "Exploring how an advertising agency can be redesigned with AI at the core, instead of adding AI to existing processes.",
+    tone: "beige",
     button: "yellow",
-    buttonLabel: "View",
-    image: "",
-  },
-  {
-    id: "in-view",
-    group: "small",
-    category: "Editorial",
-    year: "2026",
-    title: "In view",
-    description: "Stories shaped with care.",
-    tone: "mist",
-    button: "green",
-    buttonLabel: "View",
-    wide: true,
-    image: "",
+    tools: ["React", "Node.js", "Agile", "PostgreSQL", "TypeScript", "Figma"],
+    href: "/work/restart-your-business",
+    image: aiWattCover,
   },
 ];
 
