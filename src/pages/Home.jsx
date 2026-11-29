@@ -7,7 +7,7 @@ import "./Home.css";
 export default function Home() {
   return (
     <>
-      <div className="masthead">
+      <div className="hero-area">
         <Navbar overlay />
         <Hero />
       </div>

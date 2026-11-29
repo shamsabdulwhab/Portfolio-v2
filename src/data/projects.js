@@ -5,8 +5,9 @@
 // The small-card sentences are copied from the frame as closely as
 // the export could be read. Edit any line that should say something else.
 //
-// image is empty until you add a picture. Put the file in public/images
-// and set image to "/images/your-file.jpg".
+// image is empty until you add a picture. Put the file in src/assets
+// and import it, the same way silkStudy is imported below.
+import silkStudy from "../assets/silk-study.jpg";
 
 const projects = [
   {
@@ -19,7 +20,7 @@ const projects = [
     tone: "beige",
     button: "yellow",
     buttonLabel: "View project",
-    image: "/images/silk-study.jpg",
+    image: silkStudy,
   },
   {
     id: "identity",
@@ -31,7 +32,7 @@ const projects = [
     tone: "gold",
     button: "green",
     buttonLabel: "View project",
-    image: "/images/silk-study.jpg",
+    image: silkStudy,
   },
   {
     id: "expressive",
@@ -43,7 +44,7 @@ const projects = [
     tone: "forest",
     button: "yellow",
     buttonLabel: "View project",
-    image: "/images/silk-study.jpg",
+    image: silkStudy,
   },
   {
     id: "printed-journeys",

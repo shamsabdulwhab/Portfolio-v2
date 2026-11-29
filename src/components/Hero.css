@@ -1,34 +1,47 @@
 .hero {
   position: absolute;
   inset: 0;
+  display: grid;
+  /* Top row matches the navigation. The rest splits 54 / 46. */
+  grid-template-rows: minmax(4.5rem, var(--hero-nav, 13%)) minmax(0, 54fr) minmax(0, 46fr);
   pointer-events: none;
 }
 
-/* Soft darker band behind the title. It fades back into the page. */
-.hero-panel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 11%;
-  height: 34%;
-  background: linear-gradient(
-    to bottom,
-    #8b9078 0%,
-    #90957d 72%,
-    rgba(163, 167, 145, 0) 100%
-  );
+.hero-gradient {
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  padding-left: 2.1%;
+  background: linear-gradient(180deg, #949987 0%, #adb19e 60%, #969b88 100%);
   z-index: 1;
 }
 
-.hero-title {
+.hero-texture {
+  grid-row: 3;
+  position: relative;
+  background-color: #a3a791;
+  isolation: isolate;
+  z-index: 1;
+}
+
+.hero-texture::before {
+  content: "";
   position: absolute;
-  left: 2.1%;
-  top: 16%;
-  z-index: 4;
+  inset: 0;
+  background-image: url("../assets/buried.webp");
+  background-size: 160px;
+  filter: contrast(14) brightness(1.15);
+  mix-blend-mode: soft-light;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.hero-title {
   display: flex;
   align-items: flex-end;
   gap: 0.22em;
   font-size: 8.4vw;
+  z-index: 2;
 }
 
 .hero-title h1 {
@@ -49,49 +62,66 @@
   margin-bottom: 0.02em;
 }
 
-.hero-portrait {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 44%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% 46%;
-  z-index: 2;
-  /* Left edge slants out toward the bottom, matching the frame. */
-  clip-path: polygon(54% 0, 100% 0, 100% 100%, 8% 100%);
-}
-
 .hero-lines {
   position: absolute;
-  inset: 0;
+  left: 0;
+  /* Right end meets the flowers. The portrait is right-aligned and 1295/1215 wide. */
+  right: calc(0.241 * (100vh - max(4.5rem, 13vh)) * 1295 / 1215);
+  width: auto;
+  height: 34%;
+  top: calc(
+    max(4.5rem, var(--hero-nav, 13%))
+    + 0.528 * (100% - max(4.5rem, var(--hero-nav, 13%)))
+    - 11.5%
+  );
+  overflow: hidden;
+  z-index: 7;
+}
+
+.hero-lines-track {
   width: 100%;
   height: 100%;
-  z-index: 3;
 }
 
-.hero-lines-mobile {
-  display: none;
+.hero-lines-track svg {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
 }
 
-.line {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.hero-lines path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: -1;
+  animation: hero-line-draw 2.6s linear forwards;
 }
 
-.line-white {
-  stroke: #f4f1e8;
-  stroke-width: 7;
+@keyframes hero-line-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.line-yellow {
-  stroke: #e3b423;
-  stroke-width: 10;
+@media (prefers-reduced-motion: reduce) {
+  .hero-lines path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Runs from the bottom of the navbar to the bottom of the hero. */
+.hero-portrait {
+  position: absolute;
+  right: 0;
+  top: max(4.5rem, var(--hero-nav, 13%));
+  height: calc(100% - max(4.5rem, var(--hero-nav, 13%)));
+  width: auto;
+  max-width: none;
+  z-index: 6;
 }
 
 @media (max-width: 800px) {
   .hero-title {
-    font-size: clamp(2.5rem, 9vw, 4.4rem);
+    font-size: clamp(2.4rem, 11vw, 4.2rem);
   }
 }

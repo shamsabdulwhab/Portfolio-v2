@@ -1,0 +1,81 @@
+.about-gallery-section {
+  background: #b3b39a;
+}
+
+.about-gallery-frame {
+  height: 600px;
+  position: relative;
+}
+
+.education-section {
+  padding: 4.5rem 8vw 5.5rem;
+}
+
+.education-title {
+  margin: 0 0 1.1rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.education-description,
+.timeline-description {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.education-timeline {
+  margin-top: 0.4rem;
+  padding-left: 1.7rem;
+  border-left: 1px solid rgba(15, 76, 26, 0.35);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 0.45rem;
+  left: calc(-1.7rem - 5px);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+.timeline-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+}
+
+.timeline-period {
+  margin: 0.25rem 0 0.45rem;
+  color: #8d8a62;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+  .about-gallery-frame {
+    height: 460px;
+  }
+
+  .education-section {
+    padding: 3rem 1.25rem 3.5rem;
+  }
+}
