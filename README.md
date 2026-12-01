@@ -2,7 +2,8 @@
 
 Personal portfolio for Shams Alqadri, built with React, JavaScript, and Vite.
 
-The site is deployed on Netlify: https://app.netlify.com/projects/shamso/overview
+Live Website
+The portfolio is deployed on Netlify: https://shamso.netlify.app/
 
 ## Run it locally
 
