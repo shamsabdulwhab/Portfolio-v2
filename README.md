@@ -2,6 +2,8 @@
 
 Personal portfolio for Shams Alqadri, built with React, JavaScript, and Vite.
 
+The site is deployed on Netlify: https://app.netlify.com/projects/shamso/overview
+
 ## Run it locally
 
 ```bash
@@ -13,10 +15,11 @@ Vite prints a local address, usually http://localhost:5173. Open that in your br
 
 ## Folder guide
 
-- `src/components` — reusable pieces such as the navbar, hero, and logo
-- `src/pages` — one file per page: Home, Projects, and About
+- `src/components` — navbar, hero, project cards, and the case-study layout
+- `src/pages` — Home, About, and Work. A project card opens `/work/:id`
 - `src/styles/global.css` — shared colors, fonts, and the paper background
-- `src/data/projects.js` — project text and image paths (filled in the next step)
-- `public/images` — logo, portrait, and paper texture
+- `src/data/projects.js` — the collection cards: titles, descriptions, tools, and images
+- `src/data` — one case-study file per project, registered in `caseStudies.js`
+- `src/assets` — project images and the paper texture
 
-To swap a picture later, replace the file in `public/images` or change the path in the component.
+To change a card, edit `src/data/projects.js`. To change a case study, edit that project's file in `src/data`. Put a new picture in `src/assets` and import it the same way the other images are imported.
