@@ -1,24 +1,3 @@
-import plan from "../assets/Ai/Plan.png";
-import frame29 from "../assets/Ai/Frame 29.png";
-import frame38 from "../assets/Ai/Frame 38.png";
-import loginDashboard from "../assets/Ai/login page dashboard.png";
-import signedInHomepage from "../assets/Ai/signed in home-page25.png";
-import latestProject from "../assets/Ai/Latest Project1.png";
-import influencerMarketing from "../assets/Ai/Influencer Marketing.png";
-
-const screen = "contain";
-
-const mockup = (number, image, imageAlt) => ({
-  number,
-  title: imageAlt,
-  text: "",
-  image,
-  imageAlt,
-  fit: screen,
-  surface: "white",
-  size: "large",
-});
-
 export const aiCaseStudy = {
   id: "AI",
   title: "(RE)START YOUR BUSINESS",
@@ -62,28 +41,33 @@ export const aiCaseStudy = {
       ],
     },
     {
+      id: "role",
+      name: "My Role & Responsibilities",
+      cards: [
+        {
+          number: "01",
+          title: "My Role & Responsibilities",
+          paragraphs: [
+            "Within this project, my main responsibility was the design part of the application. I focused on exploring design ideas, creating design mockups, and improving the user interface through multiple iterations.",
+            "Although the project involved both design and technical development, my personal contribution focused on design rather than technical implementation. I collaborated with my teammates to ensure that the design aligned with the project's goals and functionality.",
+          ],
+          image: null,
+        },
+      ],
+    },
+    {
       id: "methodology",
       name: "Project Methodology",
       cards: [
         {
           number: "01",
           title: "Agile & Scrum",
-          text: "I used Scrum and Agile methodologies to manage the project, enabling iterative development, regular feedback cycles, and adaptive planning throughout the project process.",
+          paragraphs: [
+            "As we were a team of four, we used Agile and Scrum methodologies to organize our work, coordinate responsibilities, and track our progress throughout the project.",
+            "Working in iterative cycles allowed us to regularly share our progress, collect feedback, and revisit previous decisions. Rather than following a linear process, we continuously refined our ideas and iterated on our designs based on feedback and the evolving project requirements.",
+          ],
           image: null,
         },
-      ],
-    },
-    {
-      id: "design",
-      name: "Design Mockups",
-      cards: [
-        mockup("01", plan, "Task plan"),
-        mockup("02", frame29, "Debrief"),
-        mockup("03", frame38, "Human approval"),
-        mockup("04", loginDashboard, "Project dashboard"),
-        mockup("05", signedInHomepage, "Agency homepage"),
-        mockup("06", latestProject, "Campaign page"),
-        mockup("07", influencerMarketing, "Campaign documents"),
       ],
     },
     {

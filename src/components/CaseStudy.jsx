@@ -292,6 +292,9 @@ export default function CaseStudy({ study, nextProject }) {
                         {card.number} — {card.title}
                       </h3>
                       {card.text ? <p>{card.text}</p> : null}
+                      {card.paragraphs?.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
                       {card.evidence ? <p className="phase-evidence">Evidence: {card.evidence}</p> : null}
                       {card.facts?.length ? <CardFacts card={card} /> : null}
                       {card.technologies?.length ? <TechList items={card.technologies} /> : null}
