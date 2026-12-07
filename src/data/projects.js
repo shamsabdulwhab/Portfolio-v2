@@ -23,20 +23,21 @@ const projects = [
       "A more consistent, reusable React component system for the OKEEJ health platform.",
     tone: "beige",
     button: "yellow",
-    tools: ["React", "Storybook", "Webpack", "TypeScript", "Sass", "Bootstrap"],
+    tools: ["React", "Storybook", "Webpack", "TypeScript", "Sass", "Bootstrap", "GitHub"],
     image: okeej,
   },
   {
     id: "AI",
     group: "featured",
-    kicker: "02 / Selected work",
-    title: "A considered identity",
+    kicker: "School project",
+    title: "(RE)START YOUR BUSINESS",
     description:
-      "A flexible visual language inspired by the rhythm of natural materials.",
+      "Exploring how an advertising agency can be redesigned with AI at the core, instead of adding AI to existing processes.",
     tone: "gold",
     button: "green",
-    buttonLabel: "View project",
-    image: silkStudy,
+    tools: ["React", "Node.js", "PostgreSQL", "TypeScript", "Figma"],
+    href: "/work/AI",
+    image: aiWattCover,
   },
   {
     id: "searchless-library",
@@ -75,19 +76,6 @@ const projects = [
     tools: ["React", "TypeScript", "Vite", "Figma"],
     href: "/work/group-reflection",
     image: reflectionHome,
-  },
-  {
-    id: "restart-your-business",
-    group: "featured",
-    kicker: "School project",
-    title: "(RE)START YOUR BUSINESS",
-    description:
-      "Exploring how an advertising agency can be redesigned with AI at the core, instead of adding AI to existing processes.",
-    tone: "beige",
-    button: "yellow",
-    tools: ["React", "Node.js", "Agile", "PostgreSQL", "TypeScript", "Figma"],
-    href: "/work/restart-your-business",
-    image: aiWattCover,
   },
 ];
 
