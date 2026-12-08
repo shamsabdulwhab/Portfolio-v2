@@ -182,6 +182,7 @@
 }
 
 .case-shell .site-footer {
+  margin-top: 5rem;
   margin-left: max(290px, 18vw);
 }
 
@@ -656,6 +657,7 @@
   }
 
   .case-shell .site-footer {
+    margin-top: 3.5rem;
     margin-left: 0;
   }
 

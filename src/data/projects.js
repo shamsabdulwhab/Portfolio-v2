@@ -6,12 +6,12 @@
 // the export could be read. Edit any line that should say something else.
 //
 // image is empty until you add a picture. Put the file in src/assets
-// and import it, the same way silkStudy is imported below.
-import silkStudy from "../assets/silk-study.jpg";
+// and import it, the same way okeej is imported below.
 import okeej from "../assets/okeej.png";
 import reflectionHome from "../assets/reflection/home.png";
 import libraryCover from "../assets/Library.png";
-import aiWattCover from "../assets/Ai/signed in home-page25.png";  
+import aiWattCover from "../assets/Ai/signed in home-page25.png";
+import tutorialCover from "../assets/images/Home page (3).png";  
 
 const projects = [
   {
@@ -21,7 +21,7 @@ const projects = [
     title: "React Component Reorganization",
     description:
       "A more consistent, reusable React component system for the OKEEJ health platform.",
-    tone: "beige",
+    tone: "mint",
     button: "yellow",
     tools: ["React", "Storybook", "Webpack", "TypeScript", "Sass", "Bootstrap", "GitHub"],
     image: okeej,
@@ -46,23 +46,24 @@ const projects = [
     title: "Searchless Library",
     description:
       "An interactive digital experience that helps visitors discover books, workshops and events without actively searching.",
-    tone: "forest",
+    tone: "lilac",
     button: "yellow",
     tools: ["React", "Figma", "JavaScript", "Interaction Design"],
     href: "/work/searchless-library",
     image: libraryCover,
   },
   {
-    id: "Artist Portfolio",
+    id: "tutorial",
     group: "featured",
-    kicker: "03 / Selected work",
-    title: "Quietly expressive",
+    kicker: "Educational website",
+    title: "Tutorial Website",
     description:
-      "A digital journal that gives thoughtful stories the space to breathe.",
-    tone: "forest",
-    button: "yellow",
-    buttonLabel: "View project",
-    image: silkStudy,
+      "An educational website designed for students and teachers based on user research, interviews, and surveys.",
+    tone: "gold",
+    button: "green",
+    tools: ["React", "HTML", "CSS", "JavaScript", "CMS"],
+    href: "/work/tutorial",
+    image: tutorialCover,
   },
   {
     id: "group-reflection",
@@ -71,9 +72,9 @@ const projects = [
     title: "Group Reflection Platform",
     description:
       "An interactive reflection platform that helps students and teams reflect on collaboration, feedback, and personal development.",
-    tone: "beige",
+    tone: "mint",
     button: "yellow",
-    tools: ["React", "TypeScript", "Vite", "Figma"],
+    tools: ["React", "TypeScript", "Vite", "Figma", "GitHub"],
     href: "/work/group-reflection",
     image: reflectionHome,
   },

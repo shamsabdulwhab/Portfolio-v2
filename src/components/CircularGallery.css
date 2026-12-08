@@ -1,7 +1,7 @@
 .circular-gallery {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: clip;
   perspective: 1100px;
   cursor: grab;
   touch-action: pan-y;

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import cover from "../assets/silk-study.jpg";
+import MockupCarousel from "./MockupCarousel.jsx";
 import "./CaseStudy.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -89,7 +90,7 @@ export default function CaseStudy({ study, nextProject }) {
   const stackRef = useRef(null);
   const scrollTriggerRef = useRef(null);
   const [reduced, setReduced] = useState(prefersReducedMotion);
-  const [activeId, setActiveId] = useState(study.phases[0].id);
+  const [activeId, setActiveId] = useState(study.phases[0]?.id ?? null);
   const [activeCard, setActiveCard] = useState(0);
 
   const cards = study.phases.flatMap((phase) =>
@@ -102,14 +103,15 @@ export default function CaseStudy({ study, nextProject }) {
   const cardsRef = useRef(cards);
   cardsRef.current = cards;
 
-  const activeIndex = Math.max(
-    0,
-    study.phases.findIndex((item) => item.id === activeId)
-  );
+  const activeIndex = study.phases.length
+    ? Math.max(0, study.phases.findIndex((item) => item.id === activeId))
+    : -1;
   const phase = study.phases[activeIndex];
-  const visibleCards = reduced
-    ? cards.filter((card) => card.phaseId === phase.id)
-    : cards;
+  const visibleCards = !phase
+    ? []
+    : reduced
+      ? cards.filter((card) => card.phaseId === phase.id)
+      : cards;
 
   useLayoutEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -220,7 +222,7 @@ export default function CaseStudy({ study, nextProject }) {
       <aside className="case-rail">
         <h2>Contents</h2>
         <p>{study.railLabel || "Double Diamond"}</p>
-        {study.showDiamond === false ? null : <DoubleDiamond activeIndex={activeIndex} />}
+        {study.showDiamond === false || activeIndex < 0 ? null : <DoubleDiamond activeIndex={activeIndex} />}
         <div className="phase-list" role="tablist" aria-label={study.railLabel || "Double Diamond phases"}>
           {study.phases.map((item) => (
             <button
@@ -247,11 +249,13 @@ export default function CaseStudy({ study, nextProject }) {
         {study.overview ? <CaseOverview title={study.title} overview={study.overview} /> : null}
         <div className={reduced ? "case-layout" : "case-layout is-scrub"} ref={sectionRef}>
           <div className="case-board" ref={boardRef}>
+            {phase ? (
             <header className="phase-heading">
               <h2>
                 {phase.heading ? `${phase.name} — ${phase.heading}` : phase.name}
               </h2>
             </header>
+            ) : null}
             <div className="phase-stack" role="tabpanel" ref={stackRef}>
               {visibleCards.map((card, index) => (
                 <article
@@ -259,7 +263,7 @@ export default function CaseStudy({ study, nextProject }) {
                   key={`${card.phaseId}-${card.title}`}
                   aria-hidden={!reduced && index !== activeCard}
                 >
-                  {card.image !== null && card.imagePlace !== "evidence" ? <PhaseImage card={card} /> : null}
+                  {card.image !== null && card.imagePlace !== "evidence" && !card.slides ? <PhaseImage card={card} /> : null}
                   {card.plain ? (
                     <>
                       {card.number ? (
@@ -291,6 +295,7 @@ export default function CaseStudy({ study, nextProject }) {
                       <h3>
                         {card.number} — {card.title}
                       </h3>
+                      {card.slides?.length ? <MockupCarousel slides={card.slides} /> : null}
                       {card.text ? <p>{card.text}</p> : null}
                       {card.paragraphs?.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>
@@ -404,15 +409,19 @@ function CaseClosing({ closing }) {
             ))}
           </div>
         ) : null}
-        <h2>Expected outcomes</h2>
-        <ul className="outcome-list">
-          {closing.outcomes.map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
-          ))}
-        </ul>
+        {closing.outcomes?.length ? (
+          <>
+            <h2>Expected outcomes</h2>
+            <ul className="outcome-list">
+              {closing.outcomes.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         {closing.stack ? (
           <>
             <h2>{closing.stackHeading || "Technical overview"}</h2>

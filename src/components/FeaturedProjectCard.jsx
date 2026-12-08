@@ -11,7 +11,7 @@ export default function FeaturedProjectCard({ project }) {
       {project.tools ? (
         <span className="tool-list">
           {project.tools.map((tool) => (
-            <span className="project-button is-yellow" key={tool}>
+            <span className={`project-button is-${project.button || "yellow"}`} key={tool}>
               {tool}
             </span>
           ))}
