@@ -96,7 +96,7 @@ export const searchlessLibraryCaseStudy = {
         {
           number: "01",
           title: "Technologies & tools",
-          technologies: ["React", "JavaScript", "Figma", "Cursor AI", "GitHub", "Netlify", "Trello"],
+          technologies: ["React", "JavaScript", "Vite", "Figma", "Cursor AI", "GitHub", "Netlify", "Trello"],
           image: null,
         },
       ],

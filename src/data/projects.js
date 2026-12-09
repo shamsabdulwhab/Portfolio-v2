@@ -48,7 +48,7 @@ const projects = [
       "An interactive digital experience that helps visitors discover books, workshops and events without actively searching.",
     tone: "lilac",
     button: "yellow",
-    tools: ["React", "Figma", "JavaScript", "Interaction Design"],
+    tools: ["React", "Figma", "JavaScript", "Vite", "Interaction Design", "GitHub"],
     href: "/work/searchless-library",
     image: libraryCover,
   },

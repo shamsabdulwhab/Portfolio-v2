@@ -20,13 +20,15 @@
   --card-gap: 2.3vw;
   --card-peek: 4.75rem;
   --visible-cards: 3;
+  --card-stagger: 85px;
   display: flex;
   flex-wrap: nowrap;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--card-gap);
   margin-top: -0.4rem;
-  padding-top: 0.4rem;
-  padding-bottom: 0.35rem;
+  /* Room for the raised cards' hover lift, and for the lowered cards after they shift down. */
+  padding-top: 0.75rem;
+  padding-bottom: calc(var(--card-stagger) + 0.75rem);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-behavior: smooth;
@@ -42,6 +44,55 @@
 
 .featured-grid .featured-card {
   flex: 0 0 calc((100% - (var(--visible-cards) * var(--card-gap)) - var(--card-peek)) / var(--visible-cards));
+}
+
+/* Same card height, so cards on the high line share one bottom edge.
+   The shift is visual only, so it does not change that height. */
+.featured-grid .featured-card:nth-child(even) {
+  transform: translateY(var(--card-stagger));
+}
+
+.featured-grid .featured-card:nth-child(even):hover {
+  transform: translateY(calc(var(--card-stagger) - 4px));
+}
+
+/* Odd positions follow the first card. Even positions follow the second. */
+.featured-grid .featured-card:nth-child(odd) {
+  background: #eaf1e8;
+}
+
+.featured-grid .featured-card:nth-child(odd) h2 {
+  color: #0f4c1a;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.featured-grid .featured-card:nth-child(odd) .card-copy {
+  color: #0f4c1a;
+}
+
+.featured-grid .featured-card:nth-child(odd) .project-button {
+  background: #f8bd02;
+  color: #2f3d10;
+}
+
+.featured-grid .featured-card:nth-child(even) {
+  background: #f8bd02;
+}
+
+.featured-grid .featured-card:nth-child(even) h2 {
+  color: #ffffff;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.featured-grid .featured-card:nth-child(even) .card-copy {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.featured-grid .featured-card:nth-child(even) .project-button {
+  background: #0f4c1a;
+  color: #f7f4ee;
 }
 
 .kicker {
