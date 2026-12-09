@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import cover from "../assets/silk-study.jpg";
 import MockupCarousel from "./MockupCarousel.jsx";
 import "./CaseStudy.css";
 
@@ -53,7 +52,7 @@ function TechList({ items }) {
 }
 
 function PhaseImage({ card }) {
-  if (card.image === null) return null;
+  if (!card.image) return null;
   return (
     <img
       className={[
@@ -62,7 +61,7 @@ function PhaseImage({ card }) {
         card.surface === "white" ? "is-white" : "",
         card.size === "large" ? "is-large" : "",
       ].filter(Boolean).join(" ") || undefined}
-      src={card.image || cover}
+      src={card.image}
       alt={card.imageAlt || ""}
     />
   );

@@ -14,7 +14,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url("../assets/buried.webp");
+  background-image: url("../assets/texture.webp");
   background-size: 160px;
   filter: contrast(14) brightness(1.15);
   mix-blend-mode: soft-light;

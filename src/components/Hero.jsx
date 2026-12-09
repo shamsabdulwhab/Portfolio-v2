@@ -1,5 +1,5 @@
 import Logo from "./Logo.jsx";
-import portrait from "../assets/HijabwithDaisies.png";
+import portrait from "../assets/portrait.png";
 import lines from "../assets/hero-lines.svg?raw";
 import "./Hero.css";
 

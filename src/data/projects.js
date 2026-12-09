@@ -7,9 +7,9 @@
 //
 // image is empty until you add a picture. Put the file in src/assets
 // and import it, the same way okeej is imported below.
-import okeej from "../assets/okeej.png";
+import okeej from "../assets/IO/okeej.png";
 import reflectionHome from "../assets/reflection/home.png";
-import libraryCover from "../assets/Library.png";
+import libraryCover from "../assets/library/Library.png";
 import aiWattCover from "../assets/Ai/signed in home-page25.png";
 import tutorialCover from "../assets/images/Home page (3).png";  
 
