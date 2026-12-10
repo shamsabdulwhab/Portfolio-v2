@@ -1,104 +1,102 @@
 .circular-gallery {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  cursor: grab;
   touch-action: pan-y;
   user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
 }
 
-.circular-gallery.is-dragging {
+.circular-gallery[data-pointer] {
+  cursor: pointer;
+}
+
+.circular-gallery[data-dragging] {
   cursor: grabbing;
 }
 
-.circular-gallery-stage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(4rem, 6vw, 6.5rem);
-  width: 112%;
+.circular-gallery-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
   height: 100%;
 }
 
-.circular-card {
-  position: relative;
-  flex: 0 0 calc((100% - 5 * clamp(4rem, 6vw, 6.5rem)) / 6);
-  width: calc((100% - 5 * clamp(4rem, 6vw, 6.5rem)) / 6);
-  margin: 0;
-  transform-origin: center center;
-}
-
-.circular-card img {
-  display: block;
-  width: 100%;
-  height: 340px;
-  object-fit: cover;
-  border: 0;
-  border-radius: var(--card-radius, 5%);
-  box-shadow: none;
-  outline: none;
+.circular-gallery-labels {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
-  -webkit-user-drag: none;
 }
 
-.circular-card figcaption {
+.circular-gallery-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.circular-gallery-caption {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(90%, 36rem);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.circular-gallery-caption-text {
+  margin: 0;
+  line-height: 1.5;
+  opacity: 0.65;
+}
+
+.circular-gallery-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.circular-gallery-close[data-visible] {
+  opacity: 0.8;
+  pointer-events: auto;
+}
+
+.circular-gallery-close:hover {
+  opacity: 1;
+}
+
+.circular-gallery-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.circular-gallery-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
   padding: 0;
+  margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* translateY runs first, then rotate, so each card drops straight down and tilts in place. */
-.circular-card:nth-child(1) {
-  transform: rotate(-12deg) translateY(46px);
-}
-
-.circular-card:nth-child(2) {
-  transform: rotate(-7deg) translateY(16px);
-}
-
-.circular-card:nth-child(3) {
-  transform: rotate(-2deg) translateY(0);
-}
-
-.circular-card:nth-child(4) {
-  transform: rotate(2deg) translateY(0);
-}
-
-.circular-card:nth-child(5) {
-  transform: rotate(7deg) translateY(16px);
-}
-
-.circular-card:nth-child(6) {
-  transform: rotate(12deg) translateY(46px);
-}
-
-@media (max-width: 800px) {
-  .circular-card img {
-    height: 240px;
-  }
-
-  .circular-card:nth-child(1) {
-    transform: rotate(-10deg) translateY(28px);
-  }
-
-  .circular-card:nth-child(2) {
-    transform: rotate(-5deg) translateY(10px);
-  }
-
-  .circular-card:nth-child(5) {
-    transform: rotate(5deg) translateY(10px);
-  }
-
-  .circular-card:nth-child(6) {
-    transform: rotate(10deg) translateY(28px);
-  }
 }

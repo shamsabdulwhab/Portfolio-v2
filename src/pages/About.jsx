@@ -30,7 +30,8 @@ export default function About() {
               bend={3}
               textColor="#0f4c1a"
               borderRadius={0.05}
-              scrollEase={0.02}
+              scrollEase={0.05}
+              showTitles={false}
             />
           </div>
         </section>
